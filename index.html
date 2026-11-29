@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camila Rodrigues - Studio de Beleza | Agendamento</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --primary: #E5A823;
+            --primary-hover: #c48e1a;
+            --text-color: #ffffff;
+            --text-muted: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding-bottom: 90px;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(180deg, #000000 0%, #121212 100%);
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            object-fit: cover;
+        }
+
+        .header-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* BANNER SUPERIOR FIXO (ACIMA DO CARROSSEL) */
+        .top-banner-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 12px auto 0 auto;
+            padding: 0 15px;
+        }
+
+        .top-banner-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid #333;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+        }
+
+        /* BUSCA */
+        .search-container {
+            padding: 10px 15px;
+            position: sticky;
+            top: 92px;
+            background-color: var(--bg-color);
+            z-index: 99;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: var(--card-bg);
+            border: 1px solid #333;
+            border-radius: 25px;
+            padding: 8px 15px;
+        }
+
+        .search-box i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: #fff;
+            width: 100%;
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        /* CARROSSEL AUTOMÁTICO (3 BANNERS) */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 10px auto 20px auto;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 100%;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            background: var(--primary);
+            width: 18px;
+            border-radius: 10px;
+        }
+
+        /* CATEGORIAS */
+        .categories-nav {
+            display: flex;
+            gap: 10px;
+            padding: 10px 15px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            position: sticky;
+            top: 145px;
+            background-color: var(--bg-color);
+            z-index: 98;
+        }
+
+        .categories-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-btn {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid #333;
+            padding: 8px 16px;
+            border-radius: 20px;
+            white-space: nowrap;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .cat-btn.active {
+            background-color: var(--primary);
+            color: #000;
+            border-color: var(--primary);
+        }
+
+        /* SEÇÕES & PROCEDIMENTOS EM LISTA (UM EMBAIXO DO OUTRO) */
+        .section-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            padding: 15px 15px 5px 15px;
+            font-weight: 700;
+            border-left: 4px solid var(--primary);
+            margin: 15px 15px 10px 15px;
+        }
+
+        .products-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 0 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            border: 1px solid #282828;
+        }
+
+        .product-img-container {
+            width: 82px;
+            height: 82px;
+            flex-shrink: 0;
+            background-color: #2a2a2a;
+            border-radius: 10px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .price-container {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .price {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .product-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #e0e0e0;
+            margin-top: 3px;
+            line-height: 1.25;
+        }
+
+        .product-desc {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .add-btn {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            background-color: #ffffff;
+            color: #000000;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .add-btn:active {
+            transform: scale(0.9);
+        }
+
+        /* CARRINHO FLUTUANTE */
+        .cart-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--primary);
+            color: #000;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.4);
+        }
+
+        .cart-badge {
+            background-color: #000;
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+        }
+
+        /* MODAL CHECKOUT */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            padding: 20px;
+            overflow-y: auto;
+            color: #fff;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .close-btn {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .item-qty {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            background: #333;
+            color: #fff;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-top: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            background-color: #121212;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: #fff;
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOGO -->
+    <header>
+        <div class="logo-container">
+            <img src="logo.jpeg" alt="Camila Rodrigues Studio" class="logo-img">
+            <div class="header-title">Camila Rodrigues Studio</div>
+        </div>
+    </header>
+
+    <!-- BANNER SUPERIOR FIXO (ACIMA DO CARROSSEL) -->
+    <div class="top-banner-container">
+        <img src="banner-topo.jpeg" alt="Destaque Studio Camila Rodrigues">
+    </div>
+
+    <!-- BUSCA -->
+    <div class="search-container">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Buscar procedimento, cílios, sobrancelha..." onkeyup="filterProducts()">
+        </div>
+    </div>
+
+    <!-- CARROSSEL DE 3 BANNERS -->
+    <div class="carousel-container">
+        <div class="carousel-track" id="carouselTrack">
+            <div class="carousel-slide">
+                <img src="IMG_1271.jpeg" alt="Promoção 1">
+            </div>
+            <div class="carousel-slide">
+                <img src="IMG_1272.jpeg" alt="Promoção 2">
+            </div>
+            <div class="carousel-slide">
+                <img src="IMG_1273.jpeg" alt="Promoção 3">
+            </div>
+        </div>
+        <div class="carousel-dots">
+            <span class="dot active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div>
+
+    <!-- CATEGORIAS -->
+    <div class="categories-nav">
+        <button class="cat-btn active" onclick="scrollToCategory('combos')">✨ Combos</button>
+        <button class="cat-btn" onclick="scrollToCategory('cilios')">👁️ Cílios</button>
+        <button class="cat-btn" onclick="scrollToCategory('sobrancelhas')">🪄 Sobrancelhas</button>
+        <button class="cat-btn" onclick="scrollToCategory('cabelos')">💇‍♀️ Cabelos</button>
+        <button class="cat-btn" onclick="scrollToCategory('pele')">💆‍♀️ Pele</button>
+    </div>
+
+    <!-- PROCEDIMENTOS EM FORMATO DE LISTA -->
+    <div id="productsContainer">
+
+        <!-- COMBOS -->
+        <div id="combos">
+            <div class="section-title">Combos em Destaque</div>
+            <div class="products-list">
+                <div class="product-card" data-name="Sobrancelha + Pele Perfeita">
+                    <div class="product-img-container">
+                        <img src="IMG_1274.webp" alt="Sobrancelha + Pele Perfeita">
+                    </div>
+                    <div class="product-info">
+                        <div class="price-container"><span class="price">R$ 99,90</span></div>
+                        <div class="product-title">Sobrancelha + Pele Perfeita</div>
+                        <div class="product-desc">Duração estimada: ~1h 20min</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Sobrancelha + Pele Perfeita', 99.90)">+</button>
+                </div>
+
+                <div class="product-card" data-name="Progressiva + Botox Capilar">
+                    <div class="product-img-container">
+                        <img src="IMG_1275.jpeg" alt="Progressiva + Botox Capilar">
+                    </div>
+                    <div class="product-info">
+                        <div class="price-container"><span class="price">R$ 179,90</span></div>
+                        <div class="product-title">Progressiva + Botox Capilar</div>
+                        <div class="product-desc">Duração estimada: ~2h 30min</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Progressiva + Botox Capilar', 179.90)">+</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CÍLIOS -->
+        <div id="cilios">
+            <div class="section-title">Cílios & Olhar</div>
+            <div class="products-list">
+                <div class="product-card" data-name="Lash Design">
+                    <div class="product-img-container">
+                        <img src="IMG_1276.webp" alt="Lash Design">
+                    </div>
+                    <div class="product-info">
+                        <div class="price-container"><span class="price">R$ 89,90</span></div>
+                        <div class="product-title">Lash Design</div>
+                        <div class="product-desc">Duração estimada: ~1h 30min</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Lash Design', 89.90)">+</button>
+                </div>
+
+                <div class="product-card" data-name="Manutenção de Cílios (até 21 dias)">
+                    <div class="product-img-container">
+                        <img src="IMG_1277.webp" alt="Manutenção de Cílios">
+                    </div>
+                    <div class="product-info">
+                        <div class="price-container"><span class="price">R$ 65,00</span></div>
+                        <div class="product-title">Manutenção de Cílios (até 21 dias)</div>
+                        <div class="product-desc">Duração estimada: ~1h 10min</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Manutenção de Cílios (até 21 dias)', 65.00)">+</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SOBRANCELHAS -->
+        <div id="sobrancelhas">
+            <div class="section-title">Sobrancelhas</div>
+            <div class="products-list">
+                <div class="product-card" data-name="Design de Sobrancelhas com Henna">
+                    <div class="product-img-container">
+                        <img src="IMG_1278.jpeg" alt="Design de Sobrancelhas com Henna">
+                    </div>
+                    <div class="product-info">
+                        <div class="price-container"><span class="price">R$ 45,00</span></div>
+                        <div class="product-title">Design de Sobrancelhas com Henna</div>
+                        <div class="product-desc">Duração estimada: ~45min</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Design de Sobrancelhas com Henna', 45.00)">+</button>
+                </div>
+
+                <div class="product-card" data-name="Brow Lamination">
+                    <div class="product-img-container">
+                        <img src="IMG_1279.webp" alt="Brow Lamination">
+                    </div>
+                    <div class="product-info">
+                        <div class="price-container"><span class="price">R$ 95,00</span></div>
+                        <div class="product-title">Brow Lamination</div>
+                        <div class="product-desc">Duração estimada: ~1h</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Brow Lamination', 95.00)">+</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CABELOS -->
+        <div id="cabelos">
+            <div class="section-title">Tratamentos Capilares</div>
+            <div class="products-list">
+                <div class="product-card" data-name="Hidratação + Nutrição Profunda">
+                    <div class="product-img-container">
+                        <img src="IMG_1280.webp" alt="Hidratação + Nutrição Profunda">
+                    </div>
+                    <div class="product-info">
+                        <div class="price-container"><span class="price">R$ 110,00</span></div>
+                        <div class="product-title">Hidratação + Nutrição Profunda</div>
+                        <div class="product-desc">Duração estimada: ~1h 30min</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Hidratação + Nutrição Profunda', 110.00)">+</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PELE -->
+        <div id="pele">
+            <div class="section-title">Cuidados com a Pele</div>
+            <div class="products-list">
+                <div class="product-card" data-name="Limpeza de Pele Revitalizante">
+                    <div class="product-img-container">
+                        <img src="IMG_1281.jpeg" alt="Limpeza de Pele Revitalizante">
+                    </div>
+                    <div class="product-info">
+                        <div class="price-container"><span class="price">R$ 85,00</span></div>
+                        <div class="product-title">Limpeza de Pele Revitalizante</div>
+                        <div class="product-desc">Duração estimada: ~1h 15min</div>
+                    </div>
+                    <button class="add-btn" onclick="addToCart('Limpeza de Pele Revitalizante', 85.00)">+</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- CARRINHO / AGENDAMENTO FLUTUANTE -->
+    <div class="cart-bar" onclick="openCart()">
+        <div>
+            <span class="cart-badge" id="cartCount">0</span>
+            <span style="margin-left: 8px;">Ver Agendamento</span>
+        </div>
+        <div id="cartTotal">R$ 0,00</div>
+    </div>
+
+    <!-- MODAL DO CHECKOUT / AGENDAMENTO -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Seu Agendamento - Camila Rodrigues</h3>
+                <span class="close-btn" onclick="closeCart()">&times;</span>
+            </div>
+
+            <div id="cartItemsContainer"></div>
+
+            <div style="display: flex; justify-content: space-between; margin-top: 15px; font-weight: bold; font-size: 1.1rem;">
+                <span>Total:</span>
+                <span id="modalTotal">R$ 0,00</span>
+            </div>
+
+            <div class="form-group">
+                <label>Seu Nome *</label>
+                <input type="text" id="clientName" placeholder="Ex: Ana Paula">
+            </div>
+
+            <div class="form-group">
+                <label>Data Desejada *</label>
+                <input type="date" id="bookingDate">
+            </div>
+
+            <div class="form-group">
+                <label>Período Preferido *</label>
+                <select id="bookingPeriod">
+                    <option value="Manhã">Manhã</option>
+                    <option value="Tarde">Tarde</option>
+                    <option value="Noite">Noite</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Forma de Pagamento *</label>
+                <select id="paymentMethod">
+                    <option value="Pix">Pix</option>
+                    <option value="Cartão de Crédito/Débito">Cartão de Crédito/Débito</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                </select>
+            </div>
+
+            <button class="btn-whatsapp" onclick="sendToWhatsApp()">
+                <i class="fab fa-whatsapp"></i> Enviar Agendamento no WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        let currentSlide = 0;
+        const track = document.getElementById('carouselTrack');
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        setInterval(nextSlide, 3500);
+
+        function scrollToCategory(id) {
+            const el = document.getElementById(id);
+            if(el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function filterProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.product-card');
+            
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name').toLowerCase();
+                if (name.includes(query)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        let cart = [];
+
+        function addToCart(name, price) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            updateCart();
+        }
+
+        function updateCart() {
+            let total = 0;
+            let count = 0;
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                count += item.qty;
+            });
+
+            document.getElementById('cartCount').innerText = count;
+            document.getElementById('cartTotal').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+            document.getElementById('modalTotal').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+            renderCartItems();
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cartItemsContainer');
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color:#aaa; text-align:center; padding: 15px;">Nenhum procedimento selecionado.</p>';
+                return;
+            }
+
+            container.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <div>
+                        <div>${item.name}</div>
+                        <small style="color:var(--primary)">R$ ${(item.price * item.qty).toFixed(2).replace('.', ',')}</small>
+                    </div>
+                    <div class="item-qty">
+                        <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+                        <span>${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCart();
+        }
+
+        function openCart() {
+            document.getElementById('cartModal').style.display = 'flex';
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        function sendToWhatsApp() {
+            const name = document.getElementById('clientName').value.trim();
+            const date = document.getElementById('bookingDate').value;
+            const period = document.getElementById('bookingPeriod').value;
+            const payment = document.getElementById('paymentMethod').value;
+
+            if (cart.length === 0) {
+                alert('Adicione procedimentos ao seu agendamento primeiro!');
+                return;
+            }
+            if (!name || !date) {
+                alert('Por favor, preencha seu Nome e a Data desejada!');
+                return;
+            }
+
+            const dateFormatted = date.split('-').reverse().join('/');
+            let text = `*SOLICITAÇÃO DE AGENDAMENTO - CAMILA RODRIGUES STUDIO* ✨\n\n`;
+            text += `*Cliente:* ${name}\n`;
+            text += `*Data desejada:* ${dateFormatted}\n`;
+            text += `*Período:* ${period}\n`;
+            text += `*Forma de Pagamento:* ${payment}\n\n`;
+            text += `*PROCEDIMENTOS:*\n`;
+
+            let total = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.qty;
+                total += itemTotal;
+                text += `• ${item.qty}x ${item.name} - R$ ${itemTotal.toFixed(2).replace('.', ',')}\n`;
+            });
+
+            text += `\n*TOTAL:* R$ ${total.toFixed(2).replace('.', ',')}`;
+
+            // Substitua pelo seu WhatsApp com DDD
+            const phone = "5511951136640";
+            const url = `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
