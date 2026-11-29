@@ -30,22 +30,23 @@
             padding-bottom: 95px;
         }
 
-        /* FOTO DE CIMA */
-        .top-banner-container {
-            width: 100%;
-            max-width: 600px;
-            margin: 12px auto 10px auto;
-            padding: 0 15px;
+        /* LOGOTIPO REDONDO NO TOPO */
+        .top-logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 18px 15px 8px 15px;
         }
 
-        .top-banner-container img {
-            width: 100%;
-            height: auto;
-            display: block;
+        .top-logo-circle {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
             object-fit: cover;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--primary);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+            background-color: var(--card-bg);
+            display: block;
         }
 
         /* BUSCA */
@@ -373,9 +374,9 @@
 </head>
 <body>
 
-    <!-- FOTO DE CIMA -->
-    <div class="top-banner-container">
-        <img src="928381598_1776866236735368_1522159278148545967_n.webp" alt="Destaque Studio">
+    <!-- LOGOTIPO REDONDO NO TOPO -->
+    <div class="top-logo-container">
+        <img src="928381598_1776866236735368_1522159278148545967_n.webp" alt="Logotipo Studio" class="top-logo-circle">
     </div>
 
     <!-- BUSCA -->
